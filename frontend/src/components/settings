@@ -1,0 +1,73 @@
+import React, { useState } from 'react';
+
+const Settings = () => {
+    const [displayName, setDisplayName] = useState('');
+    const [avatar, setAvatar] = useState('');
+    const [notificationPrefs, setNotificationPrefs] = useState({
+        emailNotifications: true,
+        taskUpdates: true,
+        weeklyDigest: true,
+    });
+
+    const handleSave = () => {
+        // Logic to save settings
+    };
+
+    return (
+        <div className="settings-container">
+            <h1 className="text-2xl font-bold">User Settings</h1>
+            <div className="settings-form">
+                <label>
+                    Display Name:
+                    <input
+                        type="text"
+                        value={displayName}
+                        onChange={(e) => setDisplayName(e.target.value)}
+                        className="input"
+                    />
+                </label>
+                <label>
+                    Avatar URL:
+                    <input
+                        type="text"
+                        value={avatar}
+                        onChange={(e) => setAvatar(e.target.value)}
+                        className="input"
+                    />
+                </label>
+                <div className="notification-preferences">
+                    <h2 className="text-xl">Notification Preferences</h2>
+                    <label>
+                        <input
+                            type="checkbox"
+                            checked={notificationPrefs.emailNotifications}
+                            onChange={() => setNotificationPrefs({ ...notificationPrefs, emailNotifications: !notificationPrefs.emailNotifications })}
+                        />
+                        Email Notifications
+                    </label>
+                    <label>
+                        <input
+                            type="checkbox"
+                            checked={notificationPrefs.taskUpdates}
+                            onChange={() => setNotificationPrefs({ ...notificationPrefs, taskUpdates: !notificationPrefs.taskUpdates })}
+                        />
+                        Task Updates
+                    </label>
+                    <label>
+                        <input
+                            type="checkbox"
+                            checked={notificationPrefs.weeklyDigest}
+                            onChange={() => setNotificationPrefs({ ...notificationPrefs, weeklyDigest: !notificationPrefs.weeklyDigest })}
+                        />
+                        Weekly Digest
+                    </label>
+                </div>
+                <button onClick={handleSave} className="save-button">
+                    Save Settings
+                </button>
+            </div>
+        </div>
+    );
+};
+
+export default Settings;
