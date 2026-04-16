@@ -1,4 +1,5 @@
 import { body, validationResult } from 'express-validator';
+import { Request, Response, NextFunction } from 'express';
 
 export const validateRegistration = [
     body('fullName').notEmpty().withMessage('Full name is required.'),
@@ -26,7 +27,13 @@ export const validateReportSubmission = [
     body('blockers').optional().isString().withMessage('Blockers must be a string.'),
 ];
 
-export const validateInput = (req, res, next) => {
+export const validatePasswordReset = [
+    body('email').isEmail().withMessage('Valid email is required.'),
+    body('newPassword').isLength({ min: 6 }).withMessage('New password must be at least 6 characters long.'),
+    body('confirmPassword').notEmpty().withMessage('Confirm password is required.'),
+];
+
+export const validateInput = (req: Request, res: Response, next: NextFunction) => {
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
         return res.status(400).json({ errors: errors.array() });

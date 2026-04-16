@@ -1,24 +1,17 @@
 import { Router } from 'express';
 import {
   createBoard,
-  getBoards,
+  getAllBoards,
   updateBoard,
   deleteBoard,
 } from '../controllers/boardController';
-import { authenticate } from '../middleware/authMiddleware';
+import authenticate from '../middleware/authMiddleware';
 
 const router = Router();
 
-// Route to create a new board
 router.post('/', authenticate, createBoard);
-
-// Route to get all boards
-router.get('/', authenticate, getBoards);
-
-// Route to update a specific board by ID
+router.get('/', authenticate, getAllBoards);
 router.put('/:id', authenticate, updateBoard);
-
-// Route to delete a specific board by ID
 router.delete('/:id', authenticate, deleteBoard);
 
 export default router;
